@@ -27,7 +27,25 @@ Download the latest `.exe` binaries directly from the GitHub releases page: `htt
 
 ## 2. MCP Client Configuration
 
-To connect the user's environment (Claude Desktop, Claude Cowork, ChatGPT MCP, Cursor, Windsurf, etc.) to the Alter MCP server, append this block to their MCP configuration file (e.g. `claude_desktop_config.json`, `.mcp.json` or client settings):
+Pour configurer Claude Code, Claude Desktop ou Cursor (portée utilisateur),
+utiliser la commande locale, jamais un outil MCP d'écriture :
+
+```bash
+alter-cli mcp install --check
+alter-cli mcp install --client claude-code --dry-run
+alter-cli mcp install --client claude-code
+alter-cli mcp install --all
+```
+
+`alter-mcp install` est l'entrée équivalente si seul ce binaire est installé.
+Sans `--client` ni `--all`, lecture seule. `--client` est répétable.
+`--dry-run` décrit les actions sans écriture ni sauvegarde ; `--force` est
+nécessaire pour remplacer une entrée différente. `-f json` donne le rapport.
+Le chemin absolu d'alter-mcp est vérifié (`--mcp-binary` pour le préciser).
+Redémarrer le client après ajout. Aucun secret ni `env` n'est écrit.
+La commande ne configure ni Cowork, ni Windsurf, ni ChatGPT ; ChatGPT exige
+un serveur MCP distant HTTPS et ne peut pas utiliser directement ce stdio.
+Configuration manuelle Desktop/Cursor :
 
 ```json
 {
