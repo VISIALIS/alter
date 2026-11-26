@@ -75,4 +75,11 @@ case ":${PATH}:" in
 esac
 
 printf '\n'
-ok "Alter is ready. Try: alter-cli 0xdAC17F958D2ee523a2206206994597C13D831ec7"
+ok "Alter is ready."
+printf '\n'
+say "One RPC endpoint that survives provider outages:"
+printf '    %s\n' "alter-cli rpc serve --no-auth"
+printf '    %s\n' "export ETH_RPC_URL=http://localhost:8545/1   # /<chainId>, one URL per chain"
+printf '\n'
+say "Understand an address:"
+printf '    %s\n' "alter-cli 0xdAC17F958D2ee523a2206206994597C13D831ec7"
