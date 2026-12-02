@@ -123,6 +123,29 @@ alter-mcp --version
 
 **Other platforms.** `install.sh` and `install.ps1` in the CLI section install `alter-mcp` together with `alter-cli`. Confirm with `alter-mcp --version`.
 
+#### Déclaration automatique, sur choix explicite
+
+```bash
+alter-cli mcp install --check
+alter-cli mcp install --client claude-code --dry-run
+alter-cli mcp install --client claude-code
+alter-cli mcp install --all
+```
+
+`alter-mcp install` offre la même commande quand seul ce binaire est installé.
+Clients : `claude-code`, `claude-desktop`, `cursor` (portée utilisateur seule).
+Sans `--client` ni `--all`, rapport en lecture seule ; `--dry-run` ne crée
+aucun fichier. Répéter `--client` pour choisir plusieurs clients. Une entrée
+différente exige `--force`. Le chemin absolu d'`alter-mcp` est contrôlé ;
+le remplacer avec `--mcp-binary /chemin/absolu/alter-mcp`. Les fichiers JSON
+existants sont sauvegardés en `0600`, puis fusionnés atomiquement. Ne pas
+garder déclaration manuelle et extension MCPB actives ensemble dans Desktop.
+Redémarrer le client ensuite. Codes : 0 succès, 1 état manquant/différent en
+lecture, 2 usage, 3 refus/échec. `-f json` produit un rapport machine.
+Sous Windows, une édition Desktop packagée non détectée doit être configurée
+manuellement au chemin indiqué par le client ; aucun dossier supposé n'est créé.
+
+
 #### Claude Desktop
 
 macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`  
@@ -175,9 +198,9 @@ You choose the chain and the RPC access point. A signed transaction is sealed by
 ## Screenshots
 
 > **PLACEHOLDER — screenshot not attached yet.** Address portrait in the Flutter app: type, roles, capabilities, and the actions wired for that address. Replace this box with a capture before treating the README as illustrated.
-
+>
 > **PLACEHOLDER — screenshot not attached yet.** `alter-cli` classifying `0xdAC17F958D2ee523a2206206994597C13D831ec7`, with the on-chain proof visible next to the portrait.
-
+>
 > **PLACEHOLDER — GIF not attached yet.** One pass through Read → Prove → Act on a single address, in the app or the CLI. Replace this box with a short recording.
 
 ## This repository
